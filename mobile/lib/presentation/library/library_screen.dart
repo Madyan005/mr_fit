@@ -69,6 +69,10 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          Text('Exercise library', style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
+          const SizedBox(height: 4),
+          Text('Find a movement, then log your sets in a few taps.', style: theme.textTheme.bodyMedium),
+          const SizedBox(height: 16),
           TextField(
             key: const Key('lib.search'),
             controller: _search,

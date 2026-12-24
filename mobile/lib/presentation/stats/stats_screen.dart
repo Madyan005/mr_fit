@@ -23,6 +23,10 @@ class StatsScreen extends ConsumerWidget {
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          Text('Your trends', style: t.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
+          const SizedBox(height: 4),
+          Text('A simple view of the work you have logged.', style: t.bodyMedium),
+          const SizedBox(height: 16),
           Text('Last $days days', key: const Key('stats.subtitle'), style: t.bodyMedium),
           const SizedBox(height: 8),
           SegmentedButton<int>(

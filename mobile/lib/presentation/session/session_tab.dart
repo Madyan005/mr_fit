@@ -13,15 +13,37 @@ class SessionTab extends ConsumerWidget {
     final t = Theme.of(context).textTheme;
     final mock = ref.watch(anyMockActiveProvider);
     return ListView(padding: const EdgeInsets.all(16), children: [
-      Text('Velocity-tracked session', style: t.headlineSmall),
+      Text('Training session', style: t.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
+      const SizedBox(height: 4),
+      Text('Measure the rep that matters.', style: t.titleMedium?.copyWith(color: Theme.of(context).colorScheme.primary)),
+      const SizedBox(height: 16),
+      Card(
+        color: Theme.of(context).colorScheme.primaryContainer,
+        child: Padding(
+          padding: const EdgeInsets.all(18),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Icon(Icons.monitor_heart_outlined, size: 30, color: Theme.of(context).colorScheme.onPrimaryContainer),
+            const SizedBox(height: 12),
+            Text('A calmer way to lift', style: t.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+            const SizedBox(height: 6),
+            Text('Connect, calibrate, lift. MR-Fit measures velocity and movement quality, then gives you one clear adjustment for the next set.',
+                style: t.bodyMedium),
+          ]),
+        ),
+      ),
+      const SizedBox(height: 16),
+      Text('How it works', style: t.titleMedium),
       const SizedBox(height: 8),
-      const Text('Connect the sensor, pick the exercise and goal, stand where the camera sees you, '
-          'calibrate with three taps, then lift. Each set is measured, saved and coached.'),
+      const _StepRow(number: '1', title: 'Connect', detail: 'Pair the sensor and check the camera frame.'),
+      const _StepRow(number: '2', title: 'Calibrate', detail: 'Tap the bar three times to align timing.'),
+      const _StepRow(number: '3', title: 'Lift', detail: 'Start a set and get feedback as you move.'),
       const SizedBox(height: 8),
       if (mock)
-        Text('Mock mode: the sensor and camera are simulated with three demo sets '
-            '(clean squat, fatigue bench press, valgus squat).', style: t.bodySmall),
-      const SizedBox(height: 24),
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Text('Demo mode is on. You can try three scripted sets without hardware.', style: t.bodySmall),
+        ),
+      const SizedBox(height: 20),
       FilledButton.icon(
         key: const Key('session.open'),
         onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SessionPage())),
@@ -43,4 +65,33 @@ class SessionTab extends ConsumerWidget {
       ],
     ]);
   }
+}
+
+class _StepRow extends StatelessWidget {
+  const _StepRow({required this.number, required this.title, required this.detail});
+  final String number;
+  final String title;
+  final String detail;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 7),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            CircleAvatar(
+              radius: 14,
+              backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
+              child: Text(number, style: Theme.of(context).textTheme.labelLarge),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(title, style: Theme.of(context).textTheme.titleSmall),
+                Text(detail, style: Theme.of(context).textTheme.bodySmall),
+              ]),
+            ),
+          ],
+        ),
+      );
 }

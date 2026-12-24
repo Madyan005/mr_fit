@@ -6,9 +6,8 @@ plugins {
 
 android {
     namespace = "com.mrfit.mr_fit"
-    // MR-Fit: 37 because permission_handler_android 13.x compiles against SDK 37 (Flutter 3.50's
-    // default is 36). compileSdk only sets the APIs visible at compile time; targetSdk stays the
-    // Flutter default and minSdk stays 26 (docs/DECISIONS.md D-056).
+    // permission_handler_android 14 targets API 37. Compile against it while
+    // keeping minSdk and targetSdk unchanged for the existing device matrix.
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
 

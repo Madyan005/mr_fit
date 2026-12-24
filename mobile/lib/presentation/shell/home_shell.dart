@@ -60,9 +60,16 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     final pending = ref.watch(pendingUploadsProvider).value ?? 0;
     final index = ref.watch(shellTabProvider).clamp(0, widget.pages.length - 1);
     final page = widget.pages[index];
+    final colors = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
-        title: Text(page.label),
+        title: Row(
+          children: [
+            Icon(Icons.monitor_heart_outlined, size: 24, color: colors.primary),
+            const SizedBox(width: 10),
+            Text(page.label),
+          ],
+        ),
         actions: [
           if (pending > 0)
             Padding(
@@ -73,9 +80,8 @@ class _HomeShellState extends ConsumerState<HomeShell> {
               ),
             ),
           IconButton(
-            key: const Key('shell.settings'),
             tooltip: 'Settings',
-            icon: const Icon(Icons.settings_outlined),
+            icon: const Icon(Icons.tune_outlined),
             onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SettingsPage())),
           ),
           IconButton(

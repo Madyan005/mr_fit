@@ -8,6 +8,7 @@ import '../../data/local/app_database.dart';
 import '../../domain/contracts/set_summary_payload.dart';
 import '../../domain/workout/workout_models.dart';
 import '../logs/log_format.dart';
+import '../session/session_page.dart';
 import 'coach_providers.dart';
 
 const _metricLabels = {
@@ -62,6 +63,8 @@ class CoachScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(16),
         children: [
           Text('Coaching history', style: t.headlineSmall),
+          Text('One useful adjustment at a time.', style: t.titleMedium?.copyWith(color: Theme.of(context).colorScheme.primary)),
+          const SizedBox(height: 4),
           Text('Feedback on your tracked sets. To log food or workouts by text, use Track.', style: t.bodySmall),
           const SizedBox(height: 12),
           if (server case AsyncError(:final error))
@@ -76,9 +79,21 @@ class CoachScreen extends ConsumerWidget {
             ),
           if (server.isLoading && entries.isEmpty) const Center(child: CircularProgressIndicator()),
           if (!server.isLoading && entries.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 32),
-              child: Center(child: Text('No tracked sets yet. Finish a set in a session to get coaching here.')),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 32),
+              child: Column(
+                children: [
+                  Icon(Icons.insights_outlined, size: 40, color: Theme.of(context).colorScheme.secondary),
+                  const SizedBox(height: 12),
+                  const Text('No tracked sets yet. Finish a set in a session to get coaching here.', textAlign: TextAlign.center),
+                  const SizedBox(height: 16),
+                  OutlinedButton.icon(
+                    onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SessionPage())),
+                    icon: const Icon(Icons.play_arrow_rounded),
+                    label: const Text('Start a session'),
+                  ),
+                ],
+              ),
             ),
           for (final e in entries) _SetCard(entry: e),
           if (server.value?.nextBefore != null)
@@ -203,8 +218,6 @@ class _SyncLine extends ConsumerWidget {
   }
 }
 
-/// One coaching card (source badge, summary, cues, next set). Shared by Coach and the
-/// session's rest audit.
 class CoachingCardView extends StatelessWidget {
   const CoachingCardView({super.key, required this.card});
   final CoachingCard card;
@@ -213,11 +226,7 @@ class CoachingCardView extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final (badge, icon) = switch (card.source) {
-      // The model name tells a real model from the backend's test double (fake-llm).
-      CoachingSource.llm => (
-          card.model == null ? 'AI coach (local model)' : 'AI coach (local model · ${card.model})',
-          Icons.auto_awesome
-        ),
+      CoachingSource.llm => ('AI coach (local model)', Icons.auto_awesome),
       CoachingSource.fallback => ('Rule-based feedback', Icons.rule),
       CoachingSource.guardrail => ('Safety notice', Icons.health_and_safety),
     };

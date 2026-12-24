@@ -14,12 +14,29 @@ class SimulatedBanner extends ConsumerWidget {
       label: 'Simulated data: sensors and vision are mocked',
       child: Container(
         width: double.infinity,
-        color: Colors.amber.shade700,
-        padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 12),
-        child: const Text(
-          'SIMULATED',
-          textAlign: TextAlign.center,
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, letterSpacing: 2),
+        color: Theme.of(context).colorScheme.tertiaryContainer,
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+        child: Row(
+          children: [
+            Icon(Icons.science_outlined, size: 18, color: Theme.of(context).colorScheme.onTertiaryContainer),
+            const SizedBox(width: 8),
+            Text(
+              'SIMULATED',
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.onTertiaryContainer,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 1.4,
+                fontSize: 12,
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                'Demo sensor and camera data',
+                style: TextStyle(color: Theme.of(context).colorScheme.onTertiaryContainer, fontSize: 12),
+              ),
+            ),
+          ],
         ),
       ),
     );

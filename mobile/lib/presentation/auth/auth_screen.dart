@@ -23,6 +23,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
   final _password = TextEditingController();
   bool _signup = false;
   bool _busy = false;
+  bool _obscurePassword = true;
   String? _error;
 
   @override
@@ -111,12 +112,21 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 420),
                     child: AutofillGroup(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text('MR-Fit', textAlign: TextAlign.center, style: theme.textTheme.displaySmall),
-                          Text('Speed and simplicity.', textAlign: TextAlign.center, style: theme.textTheme.bodyMedium),
-                          const SizedBox(height: 24),
+                      child: Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Icon(Icons.monitor_heart_outlined, size: 42, color: theme.colorScheme.primary),
+                              const SizedBox(height: 12),
+                              Text('MR-Fit', textAlign: TextAlign.center, style: theme.textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w800)),
+                              const SizedBox(height: 4),
+                              Text('Train with intent.', textAlign: TextAlign.center, style: theme.textTheme.bodyLarge),
+                              const SizedBox(height: 6),
+                              Text('Log your work, track your velocity, and get a clear next step.',
+                                  textAlign: TextAlign.center, style: theme.textTheme.bodySmall),
+                              const SizedBox(height: 24),
                           if (notice != null) ...[
                             Card(
                               color: theme.colorScheme.secondaryContainer,
@@ -130,7 +140,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                             keyboardType: TextInputType.url,
                             decoration: const InputDecoration(
                               labelText: 'Backend URL',
-                              helperText: 'Your FastAPI server, e.g. http://192.168.1.20:8000',
+                                helperText: 'FastAPI server, for example http://192.168.1.20:8000',
                             ),
                           ),
                           const SizedBox(height: 16),
@@ -157,9 +167,16 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                           TextField(
                             key: const Key('auth.password'),
                             controller: _password,
-                            obscureText: true,
+                            obscureText: _obscurePassword,
                             autofillHints: [_signup ? AutofillHints.newPassword : AutofillHints.password],
-                            decoration: const InputDecoration(labelText: 'Password'),
+                            decoration: InputDecoration(
+                              labelText: 'Password',
+                              suffixIcon: IconButton(
+                                tooltip: _obscurePassword ? 'Show password' : 'Hide password',
+                                onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+                                icon: Icon(_obscurePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined),
+                              ),
+                            ),
                             onSubmitted: (_) => _busy ? null : _submit(),
                           ),
                           const SizedBox(height: 20),
@@ -177,7 +194,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                                 textAlign: TextAlign.center,
                                 style: TextStyle(color: theme.colorScheme.error)),
                           ],
-                        ],
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                   ),

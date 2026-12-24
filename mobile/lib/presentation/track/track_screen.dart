@@ -10,6 +10,7 @@ import '../logs/log_format.dart';
 import '../logs/log_list.dart';
 import '../logs/log_providers.dart';
 import '../logs/log_sheets.dart';
+import '../session/session_page.dart';
 import '../widgets/async_view.dart';
 
 const _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -129,6 +130,10 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
             child: Padding(
               padding: const EdgeInsets.all(12),
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                 Text('Quick entry', style: theme.textTheme.titleMedium),
+                 const SizedBox(height: 4),
+                 Text('Describe a workout or meal in a sentence.', style: theme.textTheme.bodySmall),
+                 const SizedBox(height: 12),
                 if (prefill != null)
                   InputChip(
                     key: const Key('track.prefill'),
@@ -174,6 +179,34 @@ class _TrackScreenState extends ConsumerState<TrackScreen> {
                       key: const Key('track.status'),
                       style: TextStyle(color: s.ok ? theme.colorScheme.primary : theme.colorScheme.error)),
               ]),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Card(
+            color: theme.colorScheme.primaryContainer,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Ready to train?', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+                        const SizedBox(height: 2),
+                        Text('Measure a set and get feedback after each round.', style: theme.textTheme.bodySmall),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  FilledButton.icon(
+                    key: const Key('track.session'),
+                    onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SessionPage())),
+                    icon: const Icon(Icons.play_arrow_rounded),
+                    label: const Text('Start'),
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 16),

@@ -51,13 +51,13 @@ class SetRepository {
     unawaited(_sync.runOnce());
   }
 
-  /// One stored set (sync state and, once the server answered, its coaching card).
-  Stream<LocalSet?> watchLocalSet(String setId) =>
-      (_db.select(_db.localSets)..where((t) => t.setId.equals(setId))).watchSingleOrNull();
-
   /// Newest first.
   Stream<List<LocalSet>> watchLocalSets() =>
       (_db.select(_db.localSets)..orderBy([(t) => OrderingTerm.desc(t.createdAt)])).watch();
+
+  /// Watches one locally saved set for the rest/review screen.
+  Stream<LocalSet?> watchLocalSet(String setId) =>
+      (_db.select(_db.localSets)..where((t) => t.setId.equals(setId))).watchSingleOrNull();
 
   /// Number of queue items still waiting to be sent (excludes permanent failures).
   Stream<int> watchPendingCount() {
